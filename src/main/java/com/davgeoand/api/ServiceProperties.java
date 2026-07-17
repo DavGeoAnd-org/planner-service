@@ -75,12 +75,16 @@ public class ServiceProperties {
     @WithSpan
     private static void defaultProperties() {
         properties.put("port", StringUtils.defaultIfBlank(System.getenv("PORT"), "10000"));
-        properties.put("context.path", StringUtils.defaultIfBlank(System.getenv("CONTEXT_PATH"), "/template"));
+        properties.put("context.path", StringUtils.defaultIfBlank(System.getenv("CONTEXT_PATH"), "/planner"));
         properties.put("event.handler.type", StringUtils.defaultIfBlank(System.getenv("EVENT_HANDLER_TYPE"), "log"));
         properties.put("event.handler.influxdb.host", StringUtils.defaultIfBlank(System.getenv("EVENT_HANDLER_INFLUXDB_HOST"), "http://localhost:8181"));
         properties.put("event.handler.influxdb.token", StringUtils.defaultIfBlank(System.getenv("EVENT_HANDLER_INFLUXDB_TOKEN"), "apiv3_R87ShFdegjh_xFi8d1o57FN-kDS7r0WVAqz_jleqRi4zFeliXBZNqT8ILSno3H6qfvLXeMvU-bKuGYCQQFTsSQ"));
         properties.put("event.handler.influxdb.database", StringUtils.defaultIfBlank(System.getenv("EVENT_HANDLER_INFLUXDB_DATABASE"), "services"));
         properties.put("property.files", StringUtils.defaultIfBlank(System.getenv("PROPERTY_FILES"), "build.properties"));
+        properties.put("surrealdb.connect", StringUtils.defaultIfBlank(System.getenv("SURREALDB_CONNECT"), "http://localhost:8000"));
+        properties.put("surrealdb.namespace", StringUtils.defaultIfBlank(System.getenv("SURREALDB_NAMESPACE"), "planner"));
+        properties.put("surrealdb.username", StringUtils.defaultIfBlank(System.getenv("SURREALDB_USERNAME"), "root"));
+        properties.put("surrealdb.password", StringUtils.defaultIfBlank(System.getenv("SURREALDB_PASSWORD"), "root"));
     }
 
     public static String getProperty(String property) {

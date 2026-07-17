@@ -1,6 +1,6 @@
 services:
-  javalin-template:
-    image: local/javalin-template:latest
+  planner-service:
+    image: local/planner-service:latest
     env_file:
       - env_files/dev/service.env
       - env_files/dev/otel.env
@@ -30,7 +30,7 @@ services:
     networks:
       - develop-network
     depends_on:
-      javalin-template:
+      planner-service:
         condition: service_healthy
 
 networks:
